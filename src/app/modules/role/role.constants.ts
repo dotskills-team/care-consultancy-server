@@ -21,6 +21,7 @@ export const PERMISSION_REGISTRY: Record<string, readonly string[]> = {
   download: crud,
   intakeEvent: crud,
   page: crud,
+  media: crud,
   setting: ["read", "update"],
   inquiry: ["read", "update", "assign", "export", "delete"],
   dashboard: ["read"],
@@ -33,6 +34,7 @@ export const ALL_PERMISSIONS: Permission[] = Object.entries(PERMISSION_REGISTRY)
 const contentResources = [
   "country", "university", "program", "scholarship", "service", "article", "faq",
   "testimonial", "teamMember", "partner", "download", "intakeEvent", "page",
+  "media",
 ];
 
 // Roles created at startup. SUPER_ADMIN is always synced to every permission;

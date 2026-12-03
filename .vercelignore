@@ -1,0 +1,10 @@
+# What the Vercel CLI must not upload. uploads/ is deliberately not listed: for test
+# deployments the local files ship with the function (see "includeFiles" in vercel.json).
+.env
+.env.*
+node_modules
+dist
+requirement-instruction
+CLAUDE.md
+*.stackdump
+*.bat

@@ -1,0 +1,163 @@
+[
+  {
+    "name": "Sweden",
+    "slug": "sweden",
+    "code": "se",
+    "intro": "Innovation-led universities, a strong research culture and an English-friendly study environment in Scandinavia.",
+    "image": "/images/destinations/sweden.jpg",
+    "tuition": "",
+    "visa": "",
+    "workRules": "",
+    "intakes": [],
+    "highlights": [
+      "Globally recognised degrees and strong graduate outcomes.",
+      "Scholarships and tuition support for international students.",
+      "Post-study work opportunities and career pathways.",
+      "Safe, student-friendly cities and support services."
+    ],
+    "order": 1,
+    "isFeatured": true,
+    "isPublished": true,
+    "isDeleted": false,
+    "createdAt": { "$date": "2026-11-26T00:00:00Z" },
+    "updatedAt": { "$date": "2026-11-26T00:00:00Z" }
+  },
+  {
+    "name": "Spain",
+    "slug": "spain",
+    "code": "es",
+    "intro": "Respected universities and business schools, a vibrant lifestyle and a growing range of English-taught programmes.",
+    "image": "/images/destinations/spain.jpg",
+    "tuition": "",
+    "visa": "",
+    "workRules": "",
+    "intakes": [],
+    "highlights": [
+      "Globally recognised degrees and strong graduate outcomes.",
+      "Scholarships and tuition support for international students.",
+      "Post-study work opportunities and career pathways.",
+      "Safe, student-friendly cities and support services."
+    ],
+    "order": 2,
+    "isFeatured": true,
+    "isPublished": true,
+    "isDeleted": false,
+    "createdAt": { "$date": "2026-11-26T00:00:00Z" },
+    "updatedAt": { "$date": "2026-11-26T00:00:00Z" }
+  },
+  {
+    "name": "Malta",
+    "slug": "malta",
+    "code": "mt",
+    "intro": "An English-speaking Mediterranean island with a compact, welcoming student community and EU access.",
+    "image": "/images/destinations/malta.jpg",
+    "tuition": "",
+    "visa": "",
+    "workRules": "",
+    "intakes": [],
+    "highlights": [
+      "Globally recognised degrees and strong graduate outcomes.",
+      "Scholarships and tuition support for international students.",
+      "Post-study work opportunities and career pathways.",
+      "Safe, student-friendly cities and support services."
+    ],
+    "order": 3,
+    "isFeatured": true,
+    "isPublished": true,
+    "isDeleted": false,
+    "createdAt": { "$date": "2026-11-26T00:00:00Z" },
+    "updatedAt": { "$date": "2026-11-26T00:00:00Z" }
+  },
+  {
+    "name": "Finland",
+    "slug": "finland",
+    "code": "fi",
+    "intro": "A top-ranked education system, research-driven teaching and a safe, high-quality living environment.",
+    "image": "/images/destinations/finland.jpg",
+    "tuition": "",
+    "visa": "",
+    "workRules": "",
+    "intakes": [],
+    "highlights": [
+      "Globally recognised degrees and strong graduate outcomes.",
+      "Scholarships and tuition support for international students.",
+      "Post-study work opportunities and career pathways.",
+      "Safe, student-friendly cities and support services."
+    ],
+    "order": 4,
+    "isFeatured": true,
+    "isPublished": true,
+    "isDeleted": false,
+    "createdAt": { "$date": "2026-11-26T00:00:00Z" },
+    "updatedAt": { "$date": "2026-11-26T00:00:00Z" }
+  },
+  {
+    "name": "Netherlands",
+    "slug": "netherlands",
+    "code": "nl",
+    "intro": "A pioneer in English-taught degrees with internationally recognised universities and a global outlook.",
+    "image": "/images/destinations/netherlands.jpg",
+    "tuition": "",
+    "visa": "",
+    "workRules": "",
+    "intakes": [],
+    "highlights": [
+      "Globally recognised degrees and strong graduate outcomes.",
+      "Scholarships and tuition support for international students.",
+      "Post-study work opportunities and career pathways.",
+      "Safe, student-friendly cities and support services."
+    ],
+    "order": 5,
+    "isFeatured": true,
+    "isPublished": true,
+    "isDeleted": false,
+    "createdAt": { "$date": "2026-11-26T00:00:00Z" },
+    "updatedAt": { "$date": "2026-11-26T00:00:00Z" }
+  },
+  {
+    "name": "Italy",
+    "slug": "italy",
+    "code": "it",
+    "intro": "Historic universities, strong design, engineering and arts programmes, and scholarships for international students.",
+    "image": "/images/destinations/italy.jpg",
+    "tuition": "",
+    "visa": "",
+    "workRules": "",
+    "intakes": [],
+    "highlights": [
+      "Globally recognised degrees and strong graduate outcomes.",
+      "Scholarships and tuition support for international students.",
+      "Post-study work opportunities and career pathways.",
+      "Safe, student-friendly cities and support services."
+    ],
+    "order": 6,
+    "isFeatured": true,
+    "isPublished": true,
+    "isDeleted": false,
+    "createdAt": { "$date": "2026-11-26T00:00:00Z" },
+    "updatedAt": { "$date": "2026-11-26T00:00:00Z" }
+  },
+  {
+    "name": "Romania",
+    "slug": "romania",
+    "code": "ro",
+    "intro": "Affordable, EU-recognised education with strong programmes in medicine, engineering and IT.",
+    "image": "/images/destinations/romania.jpg",
+    "tuition": "",
+    "visa": "",
+    "workRules": "",
+    "intakes": [],
+    "highlights": [
+      "Globally recognised degrees and strong graduate outcomes.",
+      "Scholarships and tuition support for international students.",
+      "Post-study work opportunities and career pathways.",
+      "Safe, student-friendly cities and support services."
+    ],
+    "order": 7,
+    "isFeatured": true,
+    "isPublished": true,
+    "isDeleted": false,
+    "createdAt": { "$date": "2026-11-26T00:00:00Z" },
+    "updatedAt": { "$date": "2026-11-26T00:00:00Z" }
+  }
+]
