@@ -9,6 +9,8 @@ const countrySchema = new Schema<ICountry>(
     // Generated from the name below and never changed, so published URLs keep working
     slug: { type: String, required: true, immutable: true },
     code: { type: String, required: true, trim: true, lowercase: true },
+    // Slug of a live Continent (checked by the service); "" = not set yet
+    continent: { type: String, trim: true, default: "" },
     intro: { type: String, required: true, trim: true },
     image: { type: String, trim: true, default: "" },
     tuition: { type: String, trim: true, default: "" },

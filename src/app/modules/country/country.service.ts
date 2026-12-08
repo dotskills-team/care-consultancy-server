@@ -3,6 +3,9 @@ import AppError from "../../errorHelpers/appError";
 import { QueryBuilder } from "../../utils/QueryBuilder";
 import { revalidateFrontend } from "../../utils/revalidateFrontend";
 import { countrySearchableFields, PUBLIC_COUNTRY_PROJECTION } from "./country.constants";
+import { CONTINENT_SLUG } from "../continent/continent.constants";
+import { Continent } from "../continent/continent.model";
+import { ContinentServices } from "../continent/continent.service";
 import { saveWithImage } from "../media/media.attach";
 import { University } from "../university/university.model";
 import { ICountry } from "./country.interface";
@@ -19,13 +22,20 @@ const assertNameAvailable = async (name?: string, excludeId?: string) => {
   if (sameName) throw new AppError(httpStatus.CONFLICT, "A country with this name already exists");
 };
 
+// Countries whose continent is not one of these are "without a continent". $nin also
+// matches "", null and a missing field.
+const liveContinentSlugs = () => Continent.distinct("slug", { isDeleted: false });
+
 // ---- Public: published, non-deleted records only ----
 
 const getPublishedCountries = async (query: Record<string, string>) => {
+  // Only a slug-shaped string is used; any other value is ignored
+  const continent = typeof query.continent === "string" && CONTINENT_SLUG.test(query.continent) ? query.continent : "";
   const filter = {
     isDeleted: false,
     isPublished: true,
     ...(query.featured === "true" ? { isFeatured: true } : {}),
+    ...(continent ? { continent } : {}),
   };
   // A short, fixed list, so it is not paginated
   return Country.find(filter).select(PUBLIC_COUNTRY_PROJECTION).sort({ order: 1, name: 1 });
@@ -43,8 +53,14 @@ const getPublishedCountryBySlug = async (slug: string) => {
 
 const getAllCountries = async (query: Record<string, string>) => {
   // The query string must not be able to bring deleted records back
-  const { isDeleted: _, ...safeQuery } = query;
-  const qb = new QueryBuilder(Country.find({ isDeleted: false }), safeQuery)
+  const { isDeleted: _, continent, ...safeQuery } = query;
+  // "none" lists countries without a usable continent: "", no field (records saved before
+  // it existed) or the slug of a continent that no longer exists. Other values must be
+  // slug-shaped, as on the public list.
+  const known = continent && CONTINENT_SLUG.test(continent) ? continent : "";
+  const continentFilter =
+    continent === "none" ? { continent: { $nin: await liveContinentSlugs() } } : known ? { continent: known } : {};
+  const qb = new QueryBuilder(Country.find({ isDeleted: false, ...continentFilter }), safeQuery)
     .filter()
     .search(countrySearchableFields)
     .sort()
@@ -57,7 +73,8 @@ const getAllCountries = async (query: Record<string, string>) => {
 
 const getCountryStats = async () => {
   const live = { isDeleted: false };
-  const [total, published, featured, missingDetails, missingImage] = await Promise.all([
+  const continentSlugs = await liveContinentSlugs();
+  const [total, published, featured, missingDetails, missingImage, missingContinent] = await Promise.all([
     Country.countDocuments(live),
     Country.countDocuments({ ...live, isPublished: true }),
     // Only published countries can actually show on the home page
@@ -73,8 +90,10 @@ const getCountryStats = async () => {
       ],
     }),
     Country.countDocuments({ ...live, image: { $in: ["", null] } }),
+    // Without a continent a country is left out of the continent menu and filters
+    Country.countDocuments({ ...live, continent: { $nin: continentSlugs } }),
   ]);
-  return { total, published, draft: total - published, featured, missingDetails, missingImage };
+  return { total, published, draft: total - published, featured, missingDetails, missingImage, missingContinent };
 };
 
 const getSingleCountry = async (id: string) => {
@@ -89,6 +108,7 @@ const createCountry = async (
   file?: Express.Multer.File,
 ) => {
   await assertNameAvailable(payload.name); // checked before anything is written to disk
+  await ContinentServices.assertContinentExists(payload.continent);
   const country = await saveWithImage(file, payload.name as string, userId, (image) =>
     Country.create({ ...payload, ...(image ? { image } : {}) }), // the model adds the slug
   );
@@ -106,6 +126,7 @@ const updateCountry = async (
 ) => {
   const existing = await getSingleCountry(id);
   await assertNameAvailable(payload.name, id);
+  await ContinentServices.assertContinentExists(payload.continent);
   const country = await saveWithImage(file, payload.name ?? existing.name, userId, async (image) => {
     const updated = await Country.findOneAndUpdate(
       { _id: id, isDeleted: false },

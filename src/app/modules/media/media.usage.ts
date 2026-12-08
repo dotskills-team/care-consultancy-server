@@ -5,6 +5,7 @@ import { Model } from "mongoose";
 import { Article } from "../article/article.model";
 import { Country } from "../country/country.model";
 import { Download } from "../download/download.model";
+import { LeaderMessage } from "../leaderMessage/leaderMessage.model";
 import { Partner } from "../partner/partner.model";
 import { TeamMember } from "../teamMember/teamMember.model";
 import { Testimonial } from "../testimonial/testimonial.model";
@@ -26,6 +27,7 @@ const sources: Source[] = [
   { type: "Testimonial", model: Testimonial, urlField: "image", nameField: "name" },
   { type: "Team member", model: TeamMember, urlField: "image", nameField: "name" },
   { type: "Partner", model: Partner, urlField: "image", nameField: "name" },
+  { type: "Leadership message", model: LeaderMessage, urlField: "image", nameField: "designation" },
 ];
 
 // Deleted records are not shown anywhere, so they do not hold on to a file. Drafts do.

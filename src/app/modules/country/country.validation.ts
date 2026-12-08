@@ -8,6 +8,8 @@ const text = (max: number) => z.string().trim().max(max);
 const fields = {
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(80),
   code: z.string().trim().toLowerCase().regex(/^[a-z]{2}$/, "Code must be a 2-letter country code"),
+  // A continent slug; the service checks that the continent exists
+  continent: z.string().trim().min(1, "Choose a continent").max(80),
   intro: z.string().trim().min(10, "Intro must be at least 10 characters").max(2000),
   image: libraryImageField,
   tuition: text(1000),
@@ -23,6 +25,6 @@ const fields = {
 export const createCountryZodSchema = z
   .object(fields)
   .partial()
-  .required({ name: true, code: true, intro: true });
+  .required({ name: true, code: true, continent: true, intro: true });
 
 export const updateCountryZodSchema = z.object(fields).partial();

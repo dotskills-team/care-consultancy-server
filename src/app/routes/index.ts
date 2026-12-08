@@ -5,6 +5,8 @@ import { chatRoutes } from "../modules/chat/chat.route";
 import { downloadRoutes } from "../modules/download/download.route";
 import { faqRoutes } from "../modules/faq/faq.route";
 import { intakeEventRoutes } from "../modules/intakeEvent/intakeEvent.route";
+import { leaderMessageRoutes } from "../modules/leaderMessage/leaderMessage.route";
+import { continentRoutes } from "../modules/continent/continent.route";
 import { countryRoutes } from "../modules/country/country.route";
 import { dashboardRoutes } from "../modules/dashboard/dashboard.route";
 import { inquiryRoutes } from "../modules/inquiry/inquiry.route";
@@ -26,6 +28,7 @@ const moduleRoutes = [
   { path: "/user", route: userRoutes },
   { path: "/role", route: roleRoutes },
   { path: "/media", route: mediaRoutes },
+  { path: "/continent", route: continentRoutes },
   { path: "/country", route: countryRoutes },
   { path: "/university", route: universityRoutes },
   { path: "/program", route: programRoutes },
@@ -37,6 +40,7 @@ const moduleRoutes = [
   { path: "/intake-event", route: intakeEventRoutes },
   { path: "/testimonial", route: testimonialRoutes },
   { path: "/team-member", route: teamMemberRoutes },
+  { path: "/leader-message", route: leaderMessageRoutes },
   { path: "/scholarship", route: scholarshipRoutes },
   { path: "/partner", route: partnerRoutes },
   { path: "/dashboard", route: dashboardRoutes },

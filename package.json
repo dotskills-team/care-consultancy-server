@@ -6,6 +6,7 @@
     "dev": "node init && ts-node-dev --respawn --transpile-only ./src/server.ts",
     "lint": "npx eslint ./src",
     "generate:secret": "ts-node-dev src/scripts/generateSecret.ts",
+    "seed:continents": "ts-node-dev --transpile-only src/scripts/seedContinents.ts",
     "seed:countries": "ts-node-dev --transpile-only src/scripts/seedCountries.ts",
     "seed:programs": "ts-node-dev --transpile-only src/scripts/seedPrograms.ts",
     "seed:services": "ts-node-dev --transpile-only src/scripts/seedServices.ts",

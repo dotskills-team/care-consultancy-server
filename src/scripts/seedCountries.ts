@@ -34,6 +34,7 @@ const seed = async () => {
     await Country.create({
       name,
       code,
+      continent: "europe", // all seven launch countries are in Europe
       intro,
       image: `/images/destinations/${slug}.jpg`,
       highlights,

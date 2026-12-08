@@ -1,0 +1,8 @@
+[
+  { "name": "Europe", "slug": "europe", "emoji": "🌍", "order": 1, "isDeleted": false, "createdAt": { "$date": "2026-12-08T00:00:00Z" }, "updatedAt": { "$date": "2026-12-08T00:00:00Z" } },
+  { "name": "Asia", "slug": "asia", "emoji": "🌏", "order": 2, "isDeleted": false, "createdAt": { "$date": "2026-12-08T00:00:00Z" }, "updatedAt": { "$date": "2026-12-08T00:00:00Z" } },
+  { "name": "North America", "slug": "north-america", "emoji": "🌎", "order": 3, "isDeleted": false, "createdAt": { "$date": "2026-12-08T00:00:00Z" }, "updatedAt": { "$date": "2026-12-08T00:00:00Z" } },
+  { "name": "South America", "slug": "south-america", "emoji": "🌎", "order": 4, "isDeleted": false, "createdAt": { "$date": "2026-12-08T00:00:00Z" }, "updatedAt": { "$date": "2026-12-08T00:00:00Z" } },
+  { "name": "Africa", "slug": "africa", "emoji": "🌍", "order": 5, "isDeleted": false, "createdAt": { "$date": "2026-12-08T00:00:00Z" }, "updatedAt": { "$date": "2026-12-08T00:00:00Z" } },
+  { "name": "Oceania", "slug": "oceania", "emoji": "🌏", "order": 6, "isDeleted": false, "createdAt": { "$date": "2026-12-08T00:00:00Z" }, "updatedAt": { "$date": "2026-12-08T00:00:00Z" } }
+]
