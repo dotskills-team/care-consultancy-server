@@ -4,7 +4,7 @@ import { envVars } from "../config/env";
 const TIMEOUT_MS = 3000;
 
 // Must match the tags the public site puts on its fetches (frontend: app/api/revalidate)
-export type CacheTag = "countries" | "universities" | "programs" | "services" | "resources" | "testimonials" | "team" | "scholarships" | "partners";
+export type CacheTag = "countries" | "universities" | "programs" | "services" | "resources" | "testimonials" | "team" | "scholarships" | "partners" | "campaigns";
 
 // Asks the public site to drop its cached data after content changes. Best effort: the
 // change is already saved, and the site also refreshes on a timer, so this never throws.
