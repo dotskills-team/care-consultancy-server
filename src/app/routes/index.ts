@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { articleRoutes } from "../modules/article/article.route";
 import { authRoutes } from "../modules/auth/auth.route";
+import { campaignRoutes } from "../modules/campaign/campaign.route";
 import { chatRoutes } from "../modules/chat/chat.route";
 import { downloadRoutes } from "../modules/download/download.route";
 import { faqRoutes } from "../modules/faq/faq.route";
@@ -43,6 +44,7 @@ const moduleRoutes = [
   { path: "/leader-message", route: leaderMessageRoutes },
   { path: "/scholarship", route: scholarshipRoutes },
   { path: "/partner", route: partnerRoutes },
+  { path: "/campaign", route: campaignRoutes },
   { path: "/dashboard", route: dashboardRoutes },
   { path: "/chat", route: chatRoutes },
 ];

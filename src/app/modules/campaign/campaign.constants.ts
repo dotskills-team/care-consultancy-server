@@ -1,0 +1,6 @@
+export const DEFAULT_AUTO_CLOSE_SECONDS = 5;
+export const MIN_AUTO_CLOSE_SECONDS = 3;
+export const MAX_AUTO_CLOSE_SECONDS = 60;
+export const MAX_HIGHLIGHTS = 4;
+export const DEFAULT_REPEAT_AFTER_MINUTES = 30;
+export const MAX_REPEAT_AFTER_MINUTES = 7 * 24 * 60;

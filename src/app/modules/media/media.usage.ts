@@ -3,6 +3,7 @@
 // added here, or its files can be deleted while the website still shows them.
 import { Model } from "mongoose";
 import { Article } from "../article/article.model";
+import { Campaign } from "../campaign/campaign.model";
 import { Country } from "../country/country.model";
 import { Download } from "../download/download.model";
 import { LeaderMessage } from "../leaderMessage/leaderMessage.model";
@@ -27,6 +28,7 @@ const sources: Source[] = [
   { type: "Testimonial", model: Testimonial, urlField: "image", nameField: "name" },
   { type: "Team member", model: TeamMember, urlField: "image", nameField: "name" },
   { type: "Partner", model: Partner, urlField: "image", nameField: "name" },
+  { type: "Campaign", model: Campaign, urlField: "image", nameField: "title" },
   { type: "Leadership message", model: LeaderMessage, urlField: "image", nameField: "designation" },
 ];
 

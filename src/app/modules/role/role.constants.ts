@@ -18,6 +18,7 @@ export const PERMISSION_REGISTRY: Record<string, readonly string[]> = {
   testimonial: crud,
   teamMember: crud,
   partner: crud,
+  campaign: crud,
   download: crud,
   intakeEvent: crud,
   page: crud,
@@ -33,7 +34,7 @@ export const ALL_PERMISSIONS: Permission[] = Object.entries(PERMISSION_REGISTRY)
 
 const contentResources = [
   "country", "university", "program", "scholarship", "service", "article", "faq",
-  "testimonial", "teamMember", "partner", "download", "intakeEvent", "page",
+  "testimonial", "teamMember", "partner", "campaign", "download", "intakeEvent", "page",
   "media",
 ];
 

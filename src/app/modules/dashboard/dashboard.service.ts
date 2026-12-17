@@ -3,6 +3,7 @@
 // user's role may read.
 import { Model } from "mongoose";
 import { Article } from "../article/article.model";
+import { Campaign } from "../campaign/campaign.model";
 import { Country } from "../country/country.model";
 import { Download } from "../download/download.model";
 import { Faq } from "../faq/faq.model";
@@ -52,6 +53,7 @@ const contentSources: Source[] = [
   source("testimonial", "Testimonial", Testimonial, "name"),
   source("teamMember", "Team member", TeamMember, "name"),
   source("partner", "Partner", Partner, "name"),
+  source("campaign", "Campaign", Campaign, "title"),
 ];
 
 // The content types that get a count card
